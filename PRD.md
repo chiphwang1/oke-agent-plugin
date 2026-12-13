@@ -81,6 +81,10 @@ OKE operators lack a unified, guided AI workflow that covers both day-1 cluster 
 5. Iteration loop to revise choices.
 
 ### Troubleshooter
+Support offline archive analysis without cloud authentication. For node-memory and
+runtime incidents, preserve source identity and evidence gaps; isolated reproduction
+requires an authorized test scope and an external stop mechanism.
+
 1. Input & preflight: capture symptom, namespace, check CLI availability.
 2. Symptom triage: map to diagnostic domains.
 3. Evidence collection: run domain-specific commands.

@@ -160,6 +160,11 @@ oke-agent-plugin/
 
 **Flow:** Symptom triage → Parallel evidence collection (k8s + OCI layers) → Hypothesis ranking → Structured report
 
+For local archives, inventory sources and classify host/boot/time windows before
+correlation; live preflight is unnecessary. Node-memory analysis, bounded sampling,
+and separately authorized isolated reproduction are documented under
+`skills/oke-troubleshooter/references/` with offline Python regression tests.
+
 **Key files:**
 - `skills/oke-troubleshooter/SKILL.md` — 4-step orchestration with `context: fork`
 - `skills/oke-troubleshooter/symptom-triage.md` — decision table (e.g., "pods pending" → Scheduling + Node Health + Storage)

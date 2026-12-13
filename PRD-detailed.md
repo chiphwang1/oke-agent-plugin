@@ -54,6 +54,10 @@ OKE lacks a unified AI workflow covering both provisioning and troubleshooting. 
 - Iterative refinement and regeneration without losing context.
 
 ### 6.2 Troubleshooter
+- Analyze local archives with bounded member inventory and explicit incomplete-input reporting.
+- Extract candidate runtime/memory events while retaining host, boot, source lines, duplicates, and unknown timestamps.
+- Support bounded read-only node sampling and explicitly authorized isolated memory tests with durable observation and external stop controls.
+- Separate observed outcomes from hypotheses in technical and stakeholder reports.
 - Accept free‑form symptom input.
 - Triage symptoms to diagnostic domains (pod runtime, networking, storage, control plane, IAM, OCI limits, application performance).
 - Collect evidence with curated `kubectl` and `oci` commands.

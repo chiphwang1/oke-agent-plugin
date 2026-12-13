@@ -132,6 +132,13 @@ Example: [successful transcript](examples/transcripts/oke-cluster-generator.md) 
 The agent turns a symptom into an evidence plan, collects Kubernetes and OCI signals,
 ranks likely causes, and gives remediation steps.
 
+It also analyzes local support-log archives without cloud access, distinguishes
+node-memory and runtime failure signals, and supports explicitly authorized isolated
+reproduction tests. See the [analysis guide](skills/oke-troubleshooter/references/node-memory-analysis.md)
+and [lab guide](skills/oke-troubleshooter/references/node-memory-lab.md).
+The offline suite covers archive handling, event parsing, sampler failure handling,
+and pressure-workload dry runs and identity checks; it does not validate live recovery.
+
 It covers:
 
 - OKE add-ons: CoreDNS, OCI CNI, CSI, metrics, daemonsets, and deployments

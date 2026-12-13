@@ -1,0 +1,12 @@
+{"__REALTIME_TIMESTAMP":"1767225600000000","_HOSTNAME":"node-a","_BOOT_ID":"boot-a","MESSAGE":"oom-kill:constraint=CONSTRAINT_NONE,global_oom,task=monitor,pid=100"}
+{"__REALTIME_TIMESTAMP":"1767225600100000","_HOSTNAME":"node-a","_BOOT_ID":"boot-a","MESSAGE":"Out of memory: Killed process 100 (monitor)"}
+{"__REALTIME_TIMESTAMP":"1767225660000000","_HOSTNAME":"node-a","_BOOT_ID":"boot-a","MESSAGE":"crio.service: Watchdog timeout (limit 1min)!"}
+{"__REALTIME_TIMESTAMP":"1767225662000000","_HOSTNAME":"node-a","_BOOT_ID":"boot-a","MESSAGE":"crio.service: Killing process 200 (crio) with signal SIGABRT."}
+{"__REALTIME_TIMESTAMP":"1767225663000000","_HOSTNAME":"node-b","_BOOT_ID":"boot-b","MESSAGE":"Started Container Runtime Interface for OCI (CRI-O)."}
+{"__REALTIME_TIMESTAMP":"1767225780000000","_HOSTNAME":"node-a","_BOOT_ID":"boot-a","MESSAGE":"crio.service: Main process exited, code=dumped, status=6/ABRT"}
+{"__REALTIME_TIMESTAMP":"1767225783000000","_HOSTNAME":"node-a","_BOOT_ID":"boot-a","MESSAGE":"Started Container Runtime Interface for OCI (CRI-O)."}
+{"__REALTIME_TIMESTAMP":"1767225788000000","_HOSTNAME":"node-a","_BOOT_ID":"boot-a","MESSAGE":"Recording event for node: NodeReady"}
+{"__REALTIME_TIMESTAMP":"1767225900000000","_HOSTNAME":"node-c","_BOOT_ID":"boot-c","MESSAGE":"oom-kill:constraint=CONSTRAINT_MEMCG,oom_memcg=/kubepods.slice/pod-example,task=python3,pid=300"}
+{"__REALTIME_TIMESTAMP":"1767225900100000","_HOSTNAME":"node-c","_BOOT_ID":"boot-c","MESSAGE":"Memory cgroup out of memory: Killed process 300 (python3)"}
+{"__REALTIME_TIMESTAMP":"1767225900200000","_HOSTNAME":"node-c","_BOOT_ID":"boot-c","MESSAGE":"Memory cgroup out of memory: Killed process 300 (python3)"}
+{"__REALTIME_TIMESTAMP":"1767225960000000","_HOSTNAME":"node-d","_BOOT_ID":"boot-d","MESSAGE":"ContainerStatusUnknown exit code 137"}

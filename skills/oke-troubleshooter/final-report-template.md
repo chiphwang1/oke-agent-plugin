@@ -5,7 +5,7 @@ ranking. Keep evidence and hypotheses separate.
 
 ## Summary
 
-State the most likely root cause in one or two sentences. Include the affected
+State the strongest supported finding in one or two sentences. Name a root cause only when established; otherwise distinguish observed symptoms, plausible contributors and unresolved causes. Include the affected
 namespace, workload, service, cluster, or node pool when known.
 
 ## Top Hypotheses
@@ -28,7 +28,7 @@ Confidence thresholds:
 
 ## Recommended Actions
 
-Provide commands in the order the operator should run them.
+Provide commands in the order the operator should run them. Execute remediation only within the authorized action or workflow; obtain authorization for any expansion.
 
 ```bash
 # Inspect the affected object first.

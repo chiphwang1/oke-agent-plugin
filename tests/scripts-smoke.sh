@@ -387,7 +387,7 @@ if [[ "$*" == *"-n kube-system logs deployment/coredns --tail=200"* ]]; then
 fi
 
 if [[ "$*" == *"-n default get svc web -o yaml"* ]]; then
-  echo "kind: Service"
+  printf 'kind: Service\nspec:\n  type: LoadBalancer\nstatus:\n  loadBalancer: {}\n'
   exit 0
 fi
 
@@ -501,7 +501,7 @@ if [[ "$*" == *"-n default rollout history deployment/web"* ]]; then
 fi
 
 if [[ "$*" == *"-n default describe service web"* ]]; then
-  echo "Warning Unhealthy backend"
+  echo "Warning SyncLoadBalancerFailed subnet exhausted; LoadBalancer Ingress: <pending>"
   exit 0
 fi
 
@@ -834,6 +834,11 @@ run_test_oke_troubleshooter_helpers() {
   assert_json_expr "$out" "obj['domain'] == 'Cluster Autoscaler / Node Pool Scaling'" "autoscaler helper domain"
   assert_json_expr "$out" "any('NotTriggerScaleUp' in item or 'max node group size' in item for item in obj['anomalies'])" "autoscaler helper surfaces scale-up issue"
 
+  out="$("$REPO_ROOT/scripts/oke-service-lb-check.sh" --namespace default --service web --compartment-id ocid1.compartment.oc1..a --region us-ashburn-1)"
+  assert_json_expr "$out" "obj['domain'] == 'Networking / CNI / Load Balancer'" "service LB helper domain"
+  assert_json_expr "$out" "obj['service_is_load_balancer'] is True" "service LB helper detects LoadBalancer type"
+  assert_json_expr "$out" "any('syncloadbalancerfailed' in item.lower() for item in obj['anomalies'])" "service LB helper surfaces provisioning issue"
+
   out="$("$REPO_ROOT/scripts/oke-dns-check.sh" --namespace default --service web --pod web-0 --lookup web.default.svc.cluster.local)"
   assert_json_expr "$out" "obj['domain'] == 'DNS / Service Discovery'" "dns helper domain"
   assert_json_expr "$out" "any('timeout' in item.lower() for item in obj['anomalies'])" "dns helper surfaces timeout"
@@ -912,6 +917,8 @@ main() {
   run_test_troubleshooter_control_plane_recipe_uses_readyz
   run_test_multihome_manifest_generator
   run_test_multihome_python_syntax
+  python3 -m py_compile "$REPO_ROOT"/skills/oke-troubleshooter/scripts/*.py
+  python3 -m unittest discover -s "$REPO_ROOT/skills/oke-troubleshooter/tests" -v
   run_test_golden_outputs
   run_test_codex_metadata
   run_test_skill_consistency_text
